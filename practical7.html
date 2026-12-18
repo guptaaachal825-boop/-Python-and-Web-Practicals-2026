@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaRix Technologies | Career Launchpad</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f8f3;
+    color: #203d38;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 19px 7%;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px #183f3510;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #174d43;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #ed9567;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #60736d;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e88d5d;
+}
+
+.nav-button {
+    text-decoration: none;
+    background: #174d43;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: #e88d5d;
+}
+
+/* Hero */
+
+.hero {
+    padding: 80px 7%;
+    background: #e8f0e9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 470px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #ffffff;
+    color: #d57c50;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.12;
+    color: #174d43;
+    margin: 25px 0 18px;
+}
+
+.hero h1 span {
+    color: #e58b5e;
+}
+
+.hero p {
+    color: #687b73;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #174d43;
+    color: white;
+    padding: 16px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #e58b5e;
+    transform: translateY(-3px);
+}
+
+.hero-art {
+    width: 340px;
+    height: 340px;
+    flex-shrink: 0;
+    background: #f5d9c4;
+    border-radius: 45% 55% 60% 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-art .main-icon {
+    font-size: 125px;
+}
+
+.floating-card {
+    position: absolute;
+    background: white;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #00000012;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-one {
+    top: 35px;
+    left: -45px;
+}
+
+.card-two {
+    bottom: 35px;
+    right: -30px;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+/* Highlights */
+
+.highlights {
+    padding: 28px 7%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #61736d;
+    font-size: 13px;
+}
+
+.highlight-item strong {
+    color: #174d43;
+}
+
+/* Statistics */
+
+.stats-section {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading .small-title {
+    color: #df8958;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #174d43;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: #89968f;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e9eee8;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #174d4310;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.icon-green {
+    background: #e3f3e9;
+}
+
+.icon-orange {
+    background: #fff0e3;
+}
+
+.icon-blue {
+    background: #e9effb;
+}
+
+.icon-pink {
+    background: #faeaf0;
+}
+
+.stat-card h3 {
+    font-size: 34px;
+    color: #174d43;
+}
+
+.stat-card p {
+    color: #89968f;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* Programs */
+
+.program-section {
+    background: white;
+    padding: 70px 7%;
+}
+
+.heading-center {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading-center span {
+    color: #df8958;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.heading-center h2 {
+    font-size: 32px;
+    color: #174d43;
+    margin: 12px 0;
+}
+
+.heading-center p {
+    color: #89968f;
+    font-size: 13px;
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.program-card {
+    padding: 27px 22px;
+    border-radius: 15px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #0000000d;
+    border-color: #e2e9e2;
+}
+
+.program-card:nth-child(1) {
+    background: #edf5ed;
+}
+
+.program-card:nth-child(2) {
+    background: #fff1e7;
+}
+
+.program-card:nth-child(3) {
+    background: #edf0fa;
+}
+
+.program-card:nth-child(4) {
+    background: #f9edf2;
+}
+
+.program-icon {
+    font-size: 38px;
+    margin-bottom: 22px;
+}
+
+.program-card h3 {
+    color: #174d43;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.program-card p {
+    color: #78877f;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.program-count {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #d77e50;
+}
+
+/* Registration */
+
+.registration-section {
+    padding: 75px 7%;
+}
+
+.registration-box {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px #174d4310;
+}
+
+.registration-left {
+    background: #174d43;
+    padding: 45px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.registration-left .symbol {
+    font-size: 65px;
+    margin-bottom: 25px;
+}
+
+.registration-left h2 {
+    font-size: 33px;
+    line-height: 1.3;
+    margin-bottom: 17px;
+}
+
+.registration-left p {
+    color: #d2e2d9;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.registration-left .note {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff30;
+    color: #c9ddd3;
+    font-size: 12px;
+}
+
+.registration-form {
+    padding: 45px;
+}
+
+.registration-form h2 {
+    font-size: 25px;
+    color: #174d43;
+}
+
+.registration-form > p {
+    color: #8b9991;
+    font-size: 12px;
+    margin-top: 9px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #435d54;
+    margin: 17px 0 9px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e2eae3;
+    background: #fafcf9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #40574e;
+}
+
+input:focus, select:focus {
+    border-color: #78b59d;
+    background: white;
+}
+
+.register-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #e58b5e;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background: #174d43;
+}
+
+/* Records */
+
+.records-section {
+    padding: 70px 7%;
+    background: white;
+}
+
+.records-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.records-top h2 {
+    color: #174d43;
+    font-size: 27px;
+}
+
+.record-total {
+    background: #e8f2e9;
+    color: #377a62;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.search-input {
+    margin-bottom: 20px;
+    max-width: 450px;
+}
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid #e9eee8;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 17px 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf0eb;
+    font-size: 13px;
+}
+
+th {
+    background: #edf5ed;
+    color: #174d43;
+    font-size: 12px;
+}
+
+td {
+    color: #65766e;
+}
+
+.status {
+    background: #e4f4e9;
+    color: #398263;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+.delete-button {
+    background: #fceae6;
+    color: #c46550;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #f8d8d0;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #8b9991;
+}
+
+/* Footer */
+
+footer {
+    background: #174d43;
+    color: white;
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+footer h3 {
+    font-size: 21px;
+}
+
+footer h3 span {
+    color: #ed9567;
+}
+
+footer p {
+    font-size: 12px;
+    color: #c4d8ce;
+}
+
+/* Responsive */
+
+@media(max-width: 1000px) {
+    .stats-grid, .program-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-art {
+        width: 260px;
+        height: 260px;
+    }
+}
+
+@media(max-width: 700px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 17px 5%;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 55px 7%;
+    }
+
+    .hero-art {
+        align-self: center;
+    }
+
+    .registration-box {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-left, .registration-form {
+        padding: 30px;
+    }
+
+    .highlights {
+        justify-content: flex-start;
+    }
+}
+
+@media(max-width: 450px) {
+    .stats-grid, .program-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-art {
+        width: 220px;
+        height: 220px;
+    }
+
+    .floating-card {
+        font-size: 10px;
+        padding: 11px;
+    }
+
+    .records-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">Nova<span>Rix</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#register">Registration</a>
+        <a href="#students">Students</a>
+    </div>
+
+    <a href="#register" class="nav-button">Join Our Program</a>
+
+</nav>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-label">YOUR CAREER STARTS HERE</div>
+
+        <h1>Discover Your Potential. <span>Build Your Future.</span></h1>
+
+        <p>
+            Welcome to NovaRix Technologies. Explore professional
+            On-the-Job Training programs, develop practical skills
+            and prepare yourself for exciting career opportunities.
+        </p>
+
+        <a href="#programs" class="hero-button">Explore Training Programs</a>
+
+    </div>
+
+    <div class="hero-art">
+
+        <div class="main-icon">🎓</div>
+
+        <div class="floating-card card-one">
+            ✦ Learn New Skills
+        </div>
+
+        <div class="floating-card card-two">
+            🚀 Grow Your Career
+        </div>
+
+    </div>
+
+</section>
+
+<section class="highlights">
+
+    <div class="highlight-item">
+        <strong>01</strong>
+        Practical Learning
+    </div>
+
+    <div class="highlight-item">
+        <strong>02</strong>
+        Industry Skills
+    </div>
+
+    <div class="highlight-item">
+        <strong>03</strong>
+        Career Development
+    </div>
+
+    <div class="highlight-item">
+        <strong>04</strong>
+        Expert Guidance
+    </div>
+
+</section>
+
+<section class="stats-section">
+
+    <div class="section-heading">
+        <div class="small-title">OUR COMMUNITY</div>
+        <h2>Training Overview</h2>
+        <p>Track student registrations across our training programs.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon icon-green">👥</div>
+            <h3 id="totalCount">0</h3>
+            <p>Total Registered Students</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-orange">💻</div>
+            <h3 id="webCount">0</h3>
+            <p>Web Development</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-blue">📊</div>
+            <h3 id="dataCount">0</h3>
+            <p>Data Analytics</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-pink">🤖</div>
+            <h3 id="aiCount">0</h3>
+            <p>AI and Machine Learning</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="program-section" id="programs">
+
+    <div class="heading-center">
+
+        <span>LEARN SOMETHING NEW</span>
+
+        <h2>Explore Our Programs</h2>
+
+        <p>Choose your preferred domain and begin your learning journey.</p>
+
+    </div>
+
+    <div class="program-grid">
+
+        <div class="program-card">
+            <div class="program-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Learn HTML, CSS, JavaScript and modern website development.</p>
+            <div class="program-count" id="webText">0 Students Enrolled</div>
+        </div>
+
+        <div class="program-card">
+            <div class="program-icon">📊</div>
+            <h3>Data Analytics</h3>
+            <p>Explore data analysis, Excel, Python and data visualization.</p>
+            <div class="program-count" id="dataText">0 Students Enrolled</div>
+        </div>
+
+        <div class="program-card">
+            <div class="program-icon">🐍</div>
+            <h3>Python Programming</h3>
+            <p>Understand Python programming through practical exercises.</p>
+            <div class="program-count" id="pythonText">0 Students Enrolled</div>
+        </div>
+
+        <div class="program-card">
+            <div class="program-icon">🤖</div>
+            <h3>AI and Machine Learning</h3>
+            <p>Discover artificial intelligence and intelligent applications.</p>
+            <div class="program-count" id="aiText">0 Students Enrolled</div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="registration-section" id="register">
+
+    <div class="registration-box">
+
+        <div class="registration-left">
+
+            <div class="symbol">✦</div>
+
+            <h2>Take The First Step Towards Your Future.</h2>
+
+            <p>
+                Join our training community and develop the skills
+                needed to move forward in your professional journey.
+            </p>
+
+            <div class="note">
+                Start learning. Keep growing. Make an impact.
+            </div>
+
+        </div>
+
+        <div class="registration-form">
+
+            <h2>Student Registration</h2>
+
+            <p>Enter your details to enroll in an OJT program.</p>
+
+            <form id="registrationForm">
+
+                <label for="studentName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="program">Choose Your Program</label>
+
+                <select id="program" required>
+
+                    <option value="">Select a training program</option>
+
+                    <option value="Web Development">Web Development</option>
+
+                    <option value="Data Analytics">Data Analytics</option>
+
+                    <option value="Python Programming">Python Programming</option>
+
+                    <option value="AI and Machine Learning">AI and Machine Learning</option>
+
+                </select>
+
+                <button type="submit" class="register-button">
+                    Register Now
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="records-section" id="students">
+
+    <div class="records-top">
+
+        <h2>Student Directory</h2>
+
+        <div class="record-total" id="recordCount">0 Students</div>
+
+    </div>
+
+    <input
+        type="text"
+        id="searchStudent"
+        class="search-input"
+        placeholder="Search student by name..."
+    >
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Student Name</th>
+                    <th>Training Program</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable">
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        No students registered yet.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>Nova<span>Rix</span> Technologies</h3>
+
+    <p>Learn Today. Lead Tomorrow.</p>
+
+</footer>
+
+<script>
+
+let students = [];
+
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("studentName").value.trim();
+
+    let program = document.getElementById("program").value;
+
+    if (name === "" || program === "") {
+        alert("Please fill in all details.");
+        return;
+    }
+
+    students.push({
+        name: name,
+        program: program
+    });
+
+    form.reset();
+
+    updateDashboard();
+
+    alert("Student registered successfully!");
+
+});
+
+function updateDashboard() {
+
+    let web = 0;
+    let data = 0;
+    let python = 0;
+    let ai = 0;
+
+    students.forEach(function(student) {
+
+        if (student.program === "Web Development") {
+            web++;
+        }
+
+        else if (student.program === "Data Analytics") {
+            data++;
+        }
+
+        else if (student.program === "Python Programming") {
+            python++;
+        }
+
+        else if (student.program === "AI and Machine Learning") {
+            ai++;
+        }
+
+    });
+
+    document.getElementById("totalCount").innerText = students.length;
+
+    document.getElementById("webCount").innerText = web;
+
+    document.getElementById("dataCount").innerText = data;
+
+    document.getElementById("aiCount").innerText = ai;
+
+    document.getElementById("webText").innerText = web + " Students Enrolled";
+
+    document.getElementById("dataText").innerText = data + " Students Enrolled";
+
+    document.getElementById("pythonText").innerText = python + " Students Enrolled";
+
+    document.getElementById("aiText").innerText = ai + " Students Enrolled";
+
+    document.getElementById("recordCount").innerText = students.length + " Students";
+
+    showStudents();
+
+}
+
+function showStudents() {
+
+    let table = document.getElementById("studentTable");
+
+    let search = document.getElementById("searchStudent").value.toLowerCase().trim();
+
+    table.innerHTML = "";
+
+    let found = 0;
+
+    students.forEach(function(student, index) {
+
+        if (student.name.toLowerCase().includes(search)) {
+
+            found++;
+
+            let row = document.createElement("tr");
+
+            let number = document.createElement("td");
+            number.innerText = index + 1;
+
+            let name = document.createElement("td");
+            name.innerText = student.name;
+
+            let program = document.createElement("td");
+            program.innerText = student.program;
+
+            let status = document.createElement("td");
+
+            let badge = document.createElement("span");
+            badge.className = "status";
+            badge.innerText = "Registered";
+
+            status.appendChild(badge);
+
+            let action = document.createElement("td");
+
+            let button = document.createElement("button");
+            button.className = "delete-button";
+            button.innerText = "Delete";
+
+            button.onclick = function() {
+                deleteStudent(index);
+            };
+
+            action.appendChild(button);
+
+            row.appendChild(number);
+            row.appendChild(name);
+            row.appendChild(program);
+            row.appendChild(status);
+            row.appendChild(action);
+
+            table.appendChild(row);
+
+        }
+
+    });
+
+    if (found === 0) {
+
+        let row = document.createElement("tr");
+
+        let cell = document.createElement("td");
+
+        cell.colSpan = 5;
+        cell.className = "empty";
+        cell.innerText = "No matching students found.";
+
+        row.appendChild(cell);
+
+        table.appendChild(row);
+
+    }
+
+}
+
+function deleteStudent(index) {
+
+    let answer = confirm("Do you want to delete this student?");
+
+    if (answer) {
+
+        students.splice(index, 1);
+
+        updateDashboard();
+
+    }
+
+}
+
+document.getElementById("searchStudent").addEventListener("input", showStudents);
+
+</script>
+
+</body>
+</html>

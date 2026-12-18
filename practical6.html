@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f0ff, #fceafa, #fff2e8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .decoration {
+            position: absolute;
+            color: #a5a8d8;
+            font-size: 65px;
+            font-weight: bold;
+            opacity: 0.35;
+            user-select: none;
+        }
+
+        .symbol1 {
+            top: 9%;
+            left: 13%;
+            transform: rotate(-15deg);
+        }
+
+        .symbol2 {
+            top: 18%;
+            right: 15%;
+            color: #e6a5c5;
+        }
+
+        .symbol3 {
+            bottom: 12%;
+            left: 17%;
+            color: #e6b98e;
+        }
+
+        .symbol4 {
+            bottom: 13%;
+            right: 15%;
+        }
+
+        .symbol5 {
+            top: 48%;
+            left: 7%;
+            font-size: 42px;
+        }
+
+        .symbol6 {
+            top: 55%;
+            right: 8%;
+            font-size: 45px;
+            color: #e6a5c5;
+        }
+
+        .calculator {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 28px;
+            box-shadow: 0 15px 45px rgba(75, 65, 120, 0.18);
+            position: relative;
+            z-index: 2;
+            border: 1px solid white;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .heading h2 {
+            color: #45466f;
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .heading p {
+            color: #9993ae;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .display-box {
+            background: #f1f0fa;
+            padding: 15px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+        }
+
+        #display {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #353653;
+            font-size: 36px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 11px;
+        }
+
+        button {
+            height: 58px;
+            border: none;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #f0eff8;
+            color: #50516f;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(0.96);
+        }
+
+        button:active {
+            transform: scale(0.94);
+        }
+
+        .special {
+            background: #e7e5f6;
+            color: #7771a9;
+        }
+
+        .operator {
+            background: #f6ddeb;
+            color: #b04f85;
+        }
+
+        .equal {
+            background: #b8d9ce;
+            color: #315f51;
+            grid-column: span 4;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 400px) {
+            .calculator {
+                width: 92%;
+                padding: 18px;
+            }
+
+            .decoration {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="decoration symbol1">+</div>
+    <div class="decoration symbol2">÷</div>
+    <div class="decoration symbol3">×</div>
+    <div class="decoration symbol4">−</div>
+    <div class="decoration symbol5">%</div>
+    <div class="decoration symbol6">=</div>
+
+    <div class="calculator">
+
+        <div class="heading">
+            <h2>Calculator</h2>
+            <p>Simple & Smart Calculation</p>
+        </div>
+
+        <div class="display-box">
+            <input type="text" id="display" value="0" readonly>
+        </div>
+
+        <div class="buttons">
+
+            <button class="special" onclick="clearDisplay()">AC</button>
+            <button class="special" onclick="deleteLast()">DEL</button>
+            <button class="special" onclick="percentage()">%</button>
+            <button class="operator" onclick="chooseOperator('/')">÷</button>
+
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+            <button class="operator" onclick="chooseOperator('*')">×</button>
+
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+            <button class="operator" onclick="chooseOperator('-')">−</button>
+
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+            <button class="operator" onclick="chooseOperator('+')">+</button>
+
+            <button class="special" onclick="changeSign()">+/-</button>
+            <button class="zero" onclick="addNumber('0')">0</button>
+            <button onclick="addDecimal()">.</button>
+
+            <button class="equal" onclick="calculate()">=</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let currentInput = "0";
+        let firstNumber = null;
+        let selectedOperator = null;
+        let resetScreen = false;
+
+        const display = document.getElementById("display");
+
+        function updateDisplay() {
+            display.value = currentInput;
+        }
+
+        function addNumber(number) {
+
+            if (currentInput === "Error") {
+                clearDisplay();
+            }
+
+            if (resetScreen) {
+                currentInput = number;
+                resetScreen = false;
+            }
+            else if (currentInput === "0") {
+                currentInput = number;
+            }
+            else {
+                currentInput += number;
+            }
+
+            updateDisplay();
+        }
+
+        function addDecimal() {
+
+            if (currentInput === "Error") {
+                clearDisplay();
+            }
+
+            if (resetScreen) {
+                currentInput = "0";
+                resetScreen = false;
+            }
+
+            if (!currentInput.includes(".")) {
+                currentInput += ".";
+            }
+
+            updateDisplay();
+        }
+
+        function chooseOperator(op) {
+
+            if (currentInput === "Error") return;
+
+            if (selectedOperator !== null && !resetScreen) {
+                calculate();
+            }
+
+            firstNumber = parseFloat(currentInput);
+            selectedOperator = op;
+            resetScreen = true;
+        }
+
+        function calculate() {
+
+            if (selectedOperator === null || resetScreen) return;
+
+            let secondNumber = parseFloat(currentInput);
+            let result;
+
+            if (selectedOperator === "+") {
+                result = firstNumber + secondNumber;
+            }
+            else if (selectedOperator === "-") {
+                result = firstNumber - secondNumber;
+            }
+            else if (selectedOperator === "*") {
+                result = firstNumber * secondNumber;
+            }
+            else if (selectedOperator === "/") {
+
+                if (secondNumber === 0) {
+                    currentInput = "Error";
+                    firstNumber = null;
+                    selectedOperator = null;
+                    resetScreen = true;
+                    updateDisplay();
+                    return;
+                }
+
+                result = firstNumber / secondNumber;
+            }
+
+            currentInput = String(Number(result.toPrecision(10)));
+
+            firstNumber = null;
+            selectedOperator = null;
+            resetScreen = true;
+
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+
+            currentInput = "0";
+            firstNumber = null;
+            selectedOperator = null;
+            resetScreen = false;
+
+            updateDisplay();
+        }
+
+        function deleteLast() {
+
+            if (resetScreen || currentInput === "Error") {
+                currentInput = "0";
+                resetScreen = false;
+            }
+            else if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            }
+            else {
+                currentInput = "0";
+            }
+
+            updateDisplay();
+        }
+
+        function percentage() {
+
+            if (currentInput !== "Error") {
+                currentInput = String(parseFloat(currentInput) / 100);
+                updateDisplay();
+            }
+        }
+
+        function changeSign() {
+
+            if (currentInput !== "Error" && currentInput !== "0") {
+                currentInput = String(parseFloat(currentInput) * -1);
+                updateDisplay();
+            }
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NovaRix Student Directory</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f8f5;
+            color: #193b32;
+        }
+
+        header {
+            height: 78px;
+            padding: 0 8%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e7eee9;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: #174d3b;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #40a77b;
+        }
+
+        .nav-tag {
+            color: #398267;
+            background: #e9f5ee;
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            background: #174d3b;
+            padding: 75px 20px 100px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            top: -200px;
+            right: 5%;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            bottom: -180px;
+            left: 8%;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #bce8d0;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 43px;
+            margin: 20px 0 12px;
+            position: relative;
+        }
+
+        .hero p {
+            color: #c9e1d4;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .main {
+            max-width: 1050px;
+            margin: -45px auto 60px;
+            padding: 0 22px;
+            position: relative;
+        }
+
+        .search-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(23,77,59,0.10);
+            border: 1px solid #e7eee9;
+        }
+
+        .search-panel h3 {
+            margin: 0 0 17px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 17px 20px;
+            border: 1px solid #dce9df;
+            border-radius: 11px;
+            font-size: 15px;
+            outline: none;
+            background: #fbfdfb;
+            transition: 0.3s;
+        }
+
+        .search-row input:focus {
+            border-color: #42a77b;
+            box-shadow: 0 0 0 4px #e7f5eb;
+        }
+
+        .search-row button {
+            border: none;
+            padding: 0 28px;
+            background: #27845e;
+            color: white;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-row button:hover {
+            background: #174d3b;
+            transform: translateY(-2px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 28px 0 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5eee7;
+            border-radius: 15px;
+            padding: 23px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(23,77,59,0.07);
+        }
+
+        .stat-card p {
+            margin: 0 0 13px;
+            color: #82948a;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            margin: 0;
+            color: #247d58;
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+        }
+
+        .directory-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .directory-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .directory-heading span {
+            color: #82948a;
+            font-size: 13px;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .student-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 21px;
+            background: white;
+            border: 1px solid #e5eee7;
+            border-radius: 15px;
+            transition: 0.3s;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            border-color: #9bcbb0;
+            box-shadow: 0 10px 25px rgba(23,77,59,0.08);
+        }
+
+        .avatar {
+            width: 51px;
+            height: 51px;
+            border-radius: 14px;
+            background: #e4f3e8;
+            color: #27845e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-info h3 {
+            font-size: 15px;
+            margin: 0 0 7px;
+            color: #254638;
+        }
+
+        .student-info p {
+            font-size: 12px;
+            margin: 0;
+            color: #92a198;
+        }
+
+        .status {
+            background: #e9f6ed;
+            color: #298356;
+            font-size: 11px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 45px;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            color: #82948a;
+        }
+
+        footer {
+            background: #123c2f;
+            color: #c4dfce;
+            text-align: center;
+            padding: 27px;
+            font-size: 13px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .student-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-row button {
+                padding: 15px;
+            }
+
+            .status {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Nova<span>Rix.</span></div>
+        <div class="nav-tag">STUDENT DIRECTORY</div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-label">NOVARIX TECHNOLOGIES</div>
+        <h1>Meet Our Student Community</h1>
+        <p>Explore our directory and find students in seconds.</p>
+    </section>
+
+    <div class="main">
+
+        <div class="search-panel">
+            <h3>Find a Student</h3>
+
+            <div class="search-row">
+                <input type="text" id="searchInput"
+                placeholder="Enter student name to search...">
+
+                <button onclick="searchStudents()">Search Students</button>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Registered Students</p>
+                <h2>20</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Matching Results</p>
+                <h2 id="matchCount">20</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Directory Status</p>
+                <h2 style="font-size: 22px;">Active</h2>
+            </div>
+
+        </div>
+
+        <div class="directory-heading">
+            <h2>Student Directory</h2>
+            <span id="resultText">20 students found</span>
+        </div>
+
+        <div class="student-grid" id="studentList"></div>
+
+    </div>
+
+    <footer>
+        NovaRix Technologies | Learning Today, Leading Tomorrow
+    </footer>
+
+    <script>
+
+        let students = [
+            "Aarav Sharma",
+            "Ananya Patel",
+            "Rohan Mehta",
+            "Ishita Gupta",
+            "Vivaan Shah",
+            "Kavya Joshi",
+            "Arjun Verma",
+            "Diya Nair",
+            "Aditya Rao",
+            "Meera Iyer",
+            "Rahul Singh",
+            "Sana Khan",
+            "Neha Desai",
+            "Kabir Malhotra",
+            "Priya Kapoor",
+            "Dev Patel",
+            "Simran Kaur",
+            "Yash Thakur",
+            "Aditi Mishra",
+            "Manav Jain"
+        ];
+
+        let studentList = document.getElementById("studentList");
+        let searchInput = document.getElementById("searchInput");
+
+        function displayStudents(list) {
+
+            studentList.innerHTML = "";
+
+            document.getElementById("matchCount").innerText = list.length;
+
+            document.getElementById("resultText").innerText =
+                list.length + " students found";
+
+            if (list.length === 0) {
+                studentList.innerHTML =
+                    "<div class='empty'>No matching students found. Try another name.</div>";
+                return;
+            }
+
+            list.forEach(function(name, index) {
+
+                let card = document.createElement("div");
+                card.className = "student-card";
+
+                let avatar = document.createElement("div");
+                avatar.className = "avatar";
+                avatar.innerText = name.charAt(0);
+
+                let info = document.createElement("div");
+                info.className = "student-info";
+
+                let heading = document.createElement("h3");
+                heading.innerText = name;
+
+                let paragraph = document.createElement("p");
+                paragraph.innerText = "Student ID: NRX-" + (index + 101);
+
+                info.appendChild(heading);
+                info.appendChild(paragraph);
+
+                let status = document.createElement("span");
+                status.className = "status";
+                status.innerText = "Active";
+
+                card.appendChild(avatar);
+                card.appendChild(info);
+                card.appendChild(status);
+
+                studentList.appendChild(card);
+
+            });
+        }
+
+        function searchStudents() {
+
+            let value = searchInput.value.toLowerCase().trim();
+
+            let filteredStudents = students.filter(function(name) {
+                return name.toLowerCase().includes(value);
+            });
+
+            displayStudents(filteredStudents);
+        }
+
+        searchInput.addEventListener("input", searchStudents);
+
+        displayStudents(students);
+
+    </script>
+
+</body>
+</html>
