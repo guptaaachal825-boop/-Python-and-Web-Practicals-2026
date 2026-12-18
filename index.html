@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Practical Portfolio</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f8f5;
+            color: #193b32;
+        }
+
+        header {
+            background: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5eee7;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #174d3b;
+        }
+
+        .logo span {
+            color: #40a77b;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #27845e;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: #174d3b;
+            color: white;
+            padding: 85px 20px;
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 18px;
+            border: 1px solid #6c9d83;
+            border-radius: 30px;
+            color: #c7e8d2;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            margin: 22px 0 12px;
+        }
+
+        .hero h1 span {
+            color: #80d6a5;
+        }
+
+        .hero p {
+            color: #c9e1d4;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 14px 28px;
+            background: #80d6a5;
+            color: #174d3b;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 65px 22px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #82948a;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e5eee7;
+        }
+
+        .stat-card h2 {
+            color: #27845e;
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        .stat-card p {
+            color: #82948a;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .practical-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 19px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            border: 1px solid #e5eee7;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(23,77,59,0.09);
+            border-color: #9bcbb0;
+        }
+
+        .number {
+            display: inline-block;
+            background: #e5f4e9;
+            color: #27845e;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin: 17px 0 9px;
+        }
+
+        .card p {
+            color: #82948a;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 40px;
+        }
+
+        .technology {
+            display: inline-block;
+            background: #f0f5f1;
+            color: #56806b;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin: 5px 0 15px;
+        }
+
+        .open-button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            background: #27845e;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .open-button:hover {
+            background: #174d3b;
+        }
+
+        .about {
+            background: #e6f2e9;
+            border-radius: 18px;
+            padding: 35px;
+            margin-top: 55px;
+            text-align: center;
+        }
+
+        .about h2 {
+            margin-top: 0;
+        }
+
+        .about p {
+            color: #587568;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #123c2f;
+            color: #c4dfce;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .practical-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">My<span>Portfolio.</span></div>
+        <a href="#practicals">Explore Practicals</a>
+    </header>
+
+    <section class="hero">
+
+        <div class="tag">ACADEMIC PROJECT COLLECTION</div>
+
+        <h1>Learn. Build. <span>Explore.</span></h1>
+
+        <p>
+            Welcome to my practical portfolio.<br>
+            A collection of programming concepts and interactive web projects.
+        </p>
+
+        <a href="#practicals" class="hero-button">Explore My Work</a>
+
+    </section>
+
+    <div class="container">
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h2>10</h2>
+                <p>Total Practicals</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>05</h2>
+                <p>Python Programs</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>05</h2>
+                <p>Web Development Projects</p>
+            </div>
+
+        </div>
+
+        <div class="section-heading" id="practicals">
+            <h2>My Practical Work</h2>
+            <p>Explore all 10 practicals and their implementations.</p>
+        </div>
+
+        <div class="practical-grid">
+
+            <div class="card">
+                <span class="number">01</span>
+                <h3>Arithmetic Operations</h3>
+                <p>Perform basic arithmetic operations using variables.</p>
+                <span class="technology">Python</span>
+                <a href="practical1.py" class="open-button">View Code</a>
+            </div>
+
+            <div class="card">
+                <span class="number">02</span>
+                <h3>Arithmetic Using Input</h3>
+                <p>Perform calculations using numbers entered by the user.</p>
+                <span class="technology">Python</span>
+                <a href="practical2.py" class="open-button">View Code</a>
+            </div>
+
+            <div class="card">
+                <span class="number">03</span>
+                <h3>Relational Operators</h3>
+                <p>Understand comparison operators through practical examples.</p>
+                <span class="technology">Python</span>
+                <a href="practical3.py" class="open-button">View Code</a>
+            </div>
+
+            <div class="card">
+                <span class="number">04</span>
+                <h3>Assignment Operators</h3>
+                <p>Explore different assignment operators in Python.</p>
+                <span class="technology">Python</span>
+                <a href="practical4.py" class="open-button">View Code</a>
+            </div>
+
+            <div class="card">
+                <span class="number">05</span>
+                <h3>Bitwise Operators</h3>
+                <p>Perform AND, OR and XOR operations on binary numbers.</p>
+                <span class="technology">Python</span>
+                <a href="practical5.py" class="open-button">View Code</a>
+            </div>
+
+            <div class="card">
+                <span class="number">06</span>
+                <h3>Modern Calculator</h3>
+                <p>An interactive calculator with working arithmetic buttons.</p>
+                <span class="technology">HTML, CSS, JavaScript</span>
+                <a href="practical6.html" class="open-button">View Project</a>
+            </div>
+
+            <div class="card">
+                <span class="number">07</span>
+                <h3>NovaRix OJT Website</h3>
+                <p>Training program registration and student management portal.</p>
+                <span class="technology">HTML, CSS, JavaScript</span>
+                <a href="practical7.html" class="open-button">View Project</a>
+            </div>
+
+            <div class="card">
+                <span class="number">08</span>
+                <h3>Student Search Portal</h3>
+                <p>Search and explore student records using a live search bar.</p>
+                <span class="technology">HTML, CSS, JavaScript</span>
+                <a href="practical8.html" class="open-button">View Project</a>
+            </div>
+
+            <div class="card">
+                <span class="number">09</span>
+                <h3>Student List</h3>
+                <p>Accept student names and store them in a Python list.</p>
+                <span class="technology">Python</span>
+                <a href="practical9.py" class="open-button">View Code</a>
+            </div>
+
+            <div class="card">
+                <span class="number">10</span>
+                <h3>Even and Odd Numbers</h3>
+                <p>Separate even and odd numbers into two different lists.</p>
+                <span class="technology">Python</span>
+                <a href="practical10.py" class="open-button">View Code</a>
+            </div>
+
+        </div>
+
+        <div class="about">
+            <h2>About This Portfolio</h2>
+            <p>
+                This portfolio represents my learning journey in Python programming
+                and web development. Each practical demonstrates concepts through
+                simple programs and interactive projects.
+            </p>
+            <strong>Created by Aachal Gupta</strong>
+        </div>
+
+    </div>
+
+    <footer>
+        My Practical Portfolio | 2026
+    </footer>
+
+</body>
+</html>
